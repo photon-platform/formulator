@@ -1,20 +1,11 @@
-from textual.app import App, ComposeResult
+from textual.app import ComposeResult
+from textual.containers import Grid
 from textual.screen import ModalScreen
 from textual.widgets import (
     Button,
-    Input,
-    Label,
-    Checkbox,
-    RadioSet,
-    RadioButton,
-    Select,
     Static,
-    Switch,
-    OptionList,
-    Header,
-    Footer,
 )
-from textual.containers import Grid, VerticalScroll, Horizontal
+
 
 class ErrorScreen(ModalScreen):
     """Screen with a dialog to quit."""

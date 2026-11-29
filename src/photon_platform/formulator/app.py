@@ -1,7 +1,10 @@
 import click
+
 #  from trogon import tui
 import yaml
+
 from .formulator import Formulator, load_blueprint
+
 
 #  @tui()
 @click.command()

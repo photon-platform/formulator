@@ -1,19 +1,19 @@
 
-from textual.app import App, ComposeResult
+from textual.app import ComposeResult
+from textual.containers import Horizontal, VerticalScroll
 from textual.widgets import (
     Button,
+    Checkbox,
+    Footer,
+    Header,
     Input,
     Label,
-    Checkbox,
+    OptionList,
     RadioSet,
-    RadioButton,
     Select,
     Switch,
-    OptionList,
-    Header,
-    Footer,
 )
-from textual.containers import VerticalScroll, Horizontal
+
 
 class Composer:
     """

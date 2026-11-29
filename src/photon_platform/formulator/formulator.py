@@ -8,27 +8,16 @@ checks on the input values when the form is submitted. Users can easily add new
 validation rules by adding new validation methods to the 'Validator' class.
 """
 import yaml
+from rich import print
+from rich.text import Text
 from textual.app import App, ComposeResult
 from textual.widgets import (
     Button,
-    Input,
-    Label,
-    Checkbox,
-    RadioSet,
-    RadioButton,
-    Select,
-    Switch,
-    OptionList,
-    Header,
-    Footer,
 )
-from textual.containers import VerticalScroll, Horizontal
-from rich.text import Text
-from rich import print
 
+from .composer import Composer
 from .modal import ErrorScreen
 from .validator import Validator
-from .composer import Composer
 
 
 def load_blueprint(filename):

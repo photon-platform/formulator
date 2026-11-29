@@ -6,7 +6,7 @@ authors = [
 ]
 description = "create and manage log entries for a python project"
 readme = "README.rst"
-requires-python = ">=3.7"
+requires-python = ">=3.13"
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
@@ -17,6 +17,12 @@ dependencies = [
     "rich",
     "jinja2",
     "pyyaml",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
 ]
 
 [project.scripts]

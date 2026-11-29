@@ -33,20 +33,14 @@
     },
 
     renderMath() {
-      const container = this.getRootContainer();
-      if (!container || typeof window.renderMathInElement !== 'function') return;
-      try {
-        window.renderMathInElement(container, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false },
-            { left: '\\(', right: '\\)', display: false },
-            { left: '\\[', right: '\\]', display: true },
-          ],
-          throwOnError: false,
+      // On Sphinx pages, MathJax v4 typesets `.math` automatically via mathjax4_config.
+      // Only trigger explicit MathJax typesetPromise in folio_review's dynamic #mdView-rendered pane.
+      const mdRoot = document.getElementById('mdView-rendered');
+      if (!mdRoot) return;
+      if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+        window.MathJax.typesetPromise([mdRoot]).catch((err) => {
+          console.warn('MathJax typeset error:', err);
         });
-      } catch (err) {
-        console.warn('KaTeX auto-render error:', err);
       }
     },
 
@@ -54,6 +48,10 @@
       this.renderMath();
       this.inlineFiguresInTranscription();
       this.buildSvgIndex();
+      // Skip text/assertion/step bindings on pages with no euclid-graphic SVGs (e.g. ETC .etc-viewer pages)
+      if (!document.querySelector('svg.euclid-graphic')) {
+        return;
+      }
       this.bindTextElements();
       this.bindAssertionElements();
       this.bindSvgElements();
@@ -118,6 +116,13 @@
     // Ensure <defs> tick markers (#geom-tick-1/2/3), 3-vertex segment paths, and
     // 3-vertex angle arc paths (.geom-ang-arc) exist in an SVG element.
     ensureSvgTickInfrastructure(svg) {
+      if (
+        window.GeometorStageUtils &&
+        typeof window.GeometorStageUtils.ensureTickInfrastructure === 'function'
+      ) {
+        window.GeometorStageUtils.ensureTickInfrastructure(svg, { markerPrefixes: ['geom'] });
+        return;
+      }
       const svgNs = 'http://www.w3.org/2000/svg';
 
       // 1. Ensure <defs> with #geom-tick-1, #geom-tick-2, #geom-tick-3
@@ -253,6 +258,13 @@
       }
 
       if (!str) return null;
+
+      if (
+        window.GeometorStageUtils &&
+        typeof window.GeometorStageUtils.parseGeometorRef === 'function'
+      ) {
+        return window.GeometorStageUtils.parseGeometorRef(str, graphicId);
+      }
 
       const extractPts = (inner) => {
         const tokens = inner.trim().split(/[\s,]+/).filter(Boolean);
@@ -450,6 +462,25 @@
         svg.setAttribute('data-graphic-id', fullGid);
 
         this.ensureSvgTickInfrastructure(svg);
+
+        // Adopt interactive non-thumbnail diagrams with Explorer's canonical GeometorStage
+        // (pan/zoom, toolbar, fullscreen, labels toggle, Liang-Barsky lines, 8-slot labels)
+        if (
+          typeof window.GeometorStage === 'function' &&
+          !svg._geometorStage &&
+          !svg.classList.contains('euclid-thumbnail') &&
+          !svg.classList.contains('geometor-etc-drawing') &&
+          !svg.closest('.collection')
+        ) {
+          new window.GeometorStage(svg, {
+            graphicId: fullGid,
+            interactivePanZoom: true,
+            wheelRequiresModifier: true,
+            showToolbar: true,
+            delegateHover: false,
+            coordMode: 'auto',
+          });
+        }
 
         const candidates = svg.querySelectorAll('[data-ref], [id]');
         candidates.forEach((el) => {
@@ -671,13 +702,15 @@
         });
       });
 
-      // 2. Contextual fallback for untagged KaTeX math elements
-      const katexEls = container.querySelectorAll('.katex');
-      katexEls.forEach((kel) => {
+      // 2. Contextual fallback for untagged MathJax v4 math elements
+      const mathEls = container.querySelectorAll('mjx-container');
+      mathEls.forEach((kel) => {
         if (kel.closest('[data-ref]') || kel.closest('.euclid-figure-container')) return;
 
         const annot = kel.querySelector('annotation');
-        const rawTex = annot ? annot.textContent.trim() : kel.innerText.trim();
+        const rawTex = annot
+          ? annot.textContent.trim()
+          : (kel.textContent || kel.innerText || '').trim();
         const tokens = rawTex
           .split(/[,;\s]+/)
           .map((t) => t.replace(/[^A-Za-z0-9]/g, ''))
@@ -815,6 +848,17 @@
 
     // Spawn a clean solid coincidence ring around a point circle element
     addCoincideRing(ptCircle) {
+      if (
+        window.GeometorStageUtils &&
+        typeof window.GeometorStageUtils.addCoincideRing === 'function'
+      ) {
+        const stage = ptCircle?.ownerSVGElement?._geometorStage;
+        window.GeometorStageUtils.addCoincideRing(ptCircle, {
+          coordMode: stage ? stage.coordMode : 'pixel',
+          unitsPerPixel: stage ? stage.getUnitsPerPixel() : 1,
+        });
+        return;
+      }
       if (!ptCircle || !ptCircle.ownerSVGElement) return;
       const svg = ptCircle.ownerSVGElement;
       const cx = ptCircle.getAttribute('cx');
@@ -1306,7 +1350,7 @@
       const controllableMap = new Map();
       svgs.forEach((svg) => {
         const els = svg.querySelectorAll(
-          '#elements > *, #graphics > *, #points > *, #labels > *'
+          '[data-layer="elements"] > *, [data-layer="graphics"] > *, [data-layer="points"] > *, [data-layer="labels"] > *, #elements > *, #graphics > *, #points > *, #labels > *'
         );
         const candidates =
           els.length > 0

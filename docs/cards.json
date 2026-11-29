@@ -1,0 +1,248 @@
+{
+  "schema": "photon.card.v1",
+  "site": {
+    "org": "photon-platform",
+    "org_name": "PHOTON",
+    "repo": "formulator",
+    "repo_name": "formulator",
+    "title": "platform • formulator",
+    "base_url": "https://photon-platform.github.io/formulator",
+    "github_url": "https://github.com/photon-platform/formulator",
+    "emblem": "https://photon-platform.github.io/formulator/_static/logo.png"
+  },
+  "cards": {
+    "about": {
+      "id": "about",
+      "docname": "about",
+      "type": "article",
+      "title": "about",
+      "url": "https://photon-platform.github.io/formulator/about.html",
+      "description": "I have always been deeply interested in architecture and have had the privilege of practicing it in many different domains.",
+      "description_source": "fallback",
+      "emblem": "https://photon-platform.github.io/formulator/_static/logo.png",
+      "image_alt": "about",
+      "labels": [
+        "about"
+      ]
+    },
+    "changelog": {
+      "id": "changelog",
+      "docname": "changelog",
+      "type": "article",
+      "title": "changelog",
+      "url": "https://photon-platform.github.io/formulator/changelog.html",
+      "description": "Ensure canonical PHOTON Platform logo.png and favicon.ico brand assets are provisioned in docsrc/_static/ and rendered in site headers and browser tabs.",
+      "description_source": "fallback",
+      "emblem": "https://photon-platform.github.io/formulator/_static/logo.png",
+      "image_alt": "changelog"
+    },
+    "connect": {
+      "id": "connect",
+      "docname": "connect",
+      "type": "article",
+      "title": "connect",
+      "url": "https://photon-platform.github.io/formulator/connect.html",
+      "description_source": "empty",
+      "emblem": "https://photon-platform.github.io/formulator/_static/logo.png",
+      "image_alt": "connect"
+    },
+    "demos/demo": {
+      "id": "demos/demo",
+      "docname": "demos/demo",
+      "type": "article",
+      "title": "demo",
+      "url": "https://photon-platform.github.io/formulator/demos/demo.html",
+      "description_source": "empty",
+      "emblem": "https://photon-platform.github.io/formulator/_static/logo.png",
+      "image_alt": "demo"
+    },
+    "demos/index": {
+      "id": "demos/index",
+      "docname": "demos/index",
+      "type": "article",
+      "title": "demos",
+      "url": "https://photon-platform.github.io/formulator/demos/",
+      "description_source": "empty",
+      "emblem": "https://photon-platform.github.io/formulator/_static/logo.png",
+      "image_alt": "demos"
+    },
+    "glossary": {
+      "id": "glossary",
+      "docname": "glossary",
+      "type": "article",
+      "title": "glossary",
+      "url": "https://photon-platform.github.io/formulator/glossary.html",
+      "description": "an example of how to structure a glossary item",
+      "description_source": "fallback",
+      "emblem": "https://photon-platform.github.io/formulator/_static/logo.png",
+      "image_alt": "glossary"
+    },
+    "index": {
+      "id": "index",
+      "docname": "index",
+      "type": "project",
+      "title": "formulator",
+      "url": "https://photon-platform.github.io/formulator/",
+      "description": "tools for creating, managing, and deploying complex Sphinx generated content",
+      "description_source": "fallback",
+      "emblem": "https://photon-platform.github.io/formulator/_static/logo.png",
+      "image_alt": "formulator"
+    },
+    "intro": {
+      "id": "intro",
+      "docname": "intro",
+      "type": "article",
+      "title": "<no title>",
+      "url": "https://photon-platform.github.io/formulator/intro.html",
+      "description": "tools for creating, managing, and deploying complex Sphinx generated content",
+      "description_source": "fallback",
+      "emblem": "https://photon-platform.github.io/formulator/_static/logo.png",
+      "image_alt": "<no title>"
+    },
+    "log/23.144-065120/index": {
+      "id": "log/23.144-065120/index",
+      "docname": "log/23.144-065120/index",
+      "type": "log",
+      "title": "Formulator released",
+      "url": "https://photon-platform.github.io/formulator/log/23.144-065120/",
+      "description": "v0.0.3 published to PyPI.",
+      "description_source": "fallback",
+      "emblem": "https://photon-platform.github.io/formulator/_static/logo.png",
+      "image_alt": "Formulator released",
+      "facets": {
+        "date": "23.144-065120"
+      }
+    },
+    "log/index": {
+      "id": "log/index",
+      "docname": "log/index",
+      "type": "article",
+      "title": "log",
+      "url": "https://photon-platform.github.io/formulator/log/",
+      "description_source": "empty",
+      "emblem": "https://photon-platform.github.io/formulator/_static/logo.png",
+      "image_alt": "log"
+    },
+    "mission/index": {
+      "id": "mission/index",
+      "docname": "mission/index",
+      "type": "article",
+      "title": "mission",
+      "url": "https://photon-platform.github.io/formulator/mission/",
+      "description_source": "empty",
+      "emblem": "https://photon-platform.github.io/formulator/_static/logo.png",
+      "image_alt": "mission"
+    },
+    "modules/api/index": {
+      "id": "modules/api/index",
+      "docname": "modules/api/index",
+      "type": "article",
+      "title": "API Reference",
+      "url": "https://photon-platform.github.io/formulator/modules/api/",
+      "description": "This page contains auto-generated API reference documentation 1.",
+      "description_source": "fallback",
+      "emblem": "https://photon-platform.github.io/formulator/_static/logo.png",
+      "image_alt": "API Reference"
+    },
+    "modules/api/photon_platform/formulator/app/index": {
+      "id": "modules/api/photon_platform/formulator/app/index",
+      "docname": "modules/api/photon_platform/formulator/app/index",
+      "type": "article",
+      "title": "photon_platform.formulator.app",
+      "url": "https://photon-platform.github.io/formulator/modules/api/photon_platform/formulator/app/",
+      "description": "Run Formulator with the provided form blueprint.",
+      "description_source": "fallback",
+      "emblem": "https://photon-platform.github.io/formulator/_static/logo.png",
+      "image_alt": "photon_platform.formulator.app"
+    },
+    "modules/api/photon_platform/formulator/composer/index": {
+      "id": "modules/api/photon_platform/formulator/composer/index",
+      "docname": "modules/api/photon_platform/formulator/composer/index",
+      "type": "article",
+      "title": "photon_platform.formulator.composer",
+      "url": "https://photon-platform.github.io/formulator/modules/api/photon_platform/formulator/composer/",
+      "description": "The Composer class is used to dynamically create a form using a YAML blueprint and the Textual library.",
+      "description_source": "fallback",
+      "emblem": "https://photon-platform.github.io/formulator/_static/logo.png",
+      "image_alt": "photon_platform.formulator.composer"
+    },
+    "modules/api/photon_platform/formulator/formulator/index": {
+      "id": "modules/api/photon_platform/formulator/formulator/index",
+      "docname": "modules/api/photon_platform/formulator/formulator/index",
+      "type": "article",
+      "title": "photon_platform.formulator.formulator",
+      "url": "https://photon-platform.github.io/formulator/modules/api/photon_platform/formulator/formulator/",
+      "description": "Formulator: A dynamic form builder in Python using Textual and YAML.",
+      "description_source": "fallback",
+      "emblem": "https://photon-platform.github.io/formulator/_static/logo.png",
+      "image_alt": "photon_platform.formulator.formulator"
+    },
+    "modules/api/photon_platform/formulator/formulator_modal/index": {
+      "id": "modules/api/photon_platform/formulator/formulator_modal/index",
+      "docname": "modules/api/photon_platform/formulator/formulator_modal/index",
+      "type": "article",
+      "title": "photon_platform.formulator.formulator_modal",
+      "url": "https://photon-platform.github.io/formulator/modules/api/photon_platform/formulator/formulator_modal/",
+      "description": "Formulator uses a YAML blueprint to generate an interactive form in the terminal using the Textual library. This script dynamically creates form fields and buttons based on the provided blueprint and performs validation checks on the…",
+      "description_source": "fallback",
+      "emblem": "https://photon-platform.github.io/formulator/_static/logo.png",
+      "image_alt": "photon_platform.formulator.formulator_modal"
+    },
+    "modules/api/photon_platform/formulator/modal/index": {
+      "id": "modules/api/photon_platform/formulator/modal/index",
+      "docname": "modules/api/photon_platform/formulator/modal/index",
+      "type": "article",
+      "title": "photon_platform.formulator.modal",
+      "url": "https://photon-platform.github.io/formulator/modules/api/photon_platform/formulator/modal/",
+      "description": "Screen with a dialog to quit.",
+      "description_source": "fallback",
+      "emblem": "https://photon-platform.github.io/formulator/_static/logo.png",
+      "image_alt": "photon_platform.formulator.modal"
+    },
+    "modules/api/photon_platform/formulator/validator/index": {
+      "id": "modules/api/photon_platform/formulator/validator/index",
+      "docname": "modules/api/photon_platform/formulator/validator/index",
+      "type": "article",
+      "title": "photon_platform.formulator.validator",
+      "url": "https://photon-platform.github.io/formulator/modules/api/photon_platform/formulator/validator/",
+      "description": "Validator is a class containing static methods for validating form inputs.",
+      "description_source": "fallback",
+      "emblem": "https://photon-platform.github.io/formulator/_static/logo.png",
+      "image_alt": "photon_platform.formulator.validator"
+    },
+    "modules/index": {
+      "id": "modules/index",
+      "docname": "modules/index",
+      "type": "article",
+      "title": "modules",
+      "url": "https://photon-platform.github.io/formulator/modules/",
+      "description": "tools for creating Textual forms",
+      "description_source": "fallback",
+      "emblem": "https://photon-platform.github.io/formulator/_static/logo.png",
+      "image_alt": "modules"
+    },
+    "todos/index": {
+      "id": "todos/index",
+      "docname": "todos/index",
+      "type": "article",
+      "title": "todos",
+      "url": "https://photon-platform.github.io/formulator/todos/",
+      "description_source": "empty",
+      "emblem": "https://photon-platform.github.io/formulator/_static/logo.png",
+      "image_alt": "todos"
+    },
+    "usage/index": {
+      "id": "usage/index",
+      "docname": "usage/index",
+      "type": "article",
+      "title": "usage",
+      "url": "https://photon-platform.github.io/formulator/usage/",
+      "description_source": "empty",
+      "emblem": "https://photon-platform.github.io/formulator/_static/logo.png",
+      "image_alt": "usage"
+    }
+  },
+  "labels": {
+    "about": "about"
+  }
+}
